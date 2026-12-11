@@ -94,6 +94,19 @@ input {
   text-decoration: underline;
 }
 
+.rc-micro-plain {
+  color: #737373;
+  font-weight: 400;
+}
+
+.rc-micro-plain:hover {
+  color: #333333;
+}
+
+.rc-verified-strip[hidden] {
+  display: none !important;
+}
+
 /* ==========================================================================
    STAGE 1: AUTHENTIC "I'm not a robot" ANCHOR WIDGET
    ========================================================================== */

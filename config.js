@@ -4,19 +4,18 @@
  */
 window.CAPTCHA_CONFIG = {
   // Hint halus di atas & bawah kartu CAPTCHA
-  authTopHint: "2-Step Security • exceltrider, aureliibluee, Billy W",
+  authTopHint: "VERIF 2 LANGKAH • exceltrider, aureliibluee, Billy W",
   footerProtectedHint: "Protected by VERIF 2 LANGKAH",
 
   // Teks Header Biru CAPTCHA Utama
-  headerSmall: "Complete photo check for",
+  headerSmall: "Select verification status for",
   headerTitle: "VERIF 2 LANGKAH",
-  headerHint: "Step 1 of 2 — Upload photo, then click VERIFY",
+  headerHint: "Upload photo, then click VERIFY",
 
-  // Pop-up Promosi Lagu setelah foto selesai di-download (Step 2 of 2)
-  popupSmall: "Step 2 of 2 — Verification Complete",
-  popupTitle: "VERIF 2 LANGKAH Out Now",
-  popupArtists: "by exceltrider, aureliibluee, Billy W",
-  popupDescription: "Step 1 selesai (foto tersimpan). Selesaikan Step 2:",
+  // Pop-up setelah foto selesai di-download
+  popupTitle: "VERIF 2 LANGKAH",
+  popupArtists: "exceltrider, aureliibluee, Billy W",
+  popupDescription: "Foto berhasil didownload.",
   streamButtonLabel: "STREAM VERIF 2 LANGKAH",
   streamUrl: "https://linktr.ee/",
 };

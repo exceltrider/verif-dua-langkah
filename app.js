@@ -63,9 +63,6 @@
     if (cfg.headerHint) {
       document.getElementById("rcHeaderHint").textContent = cfg.headerHint;
     }
-    if (cfg.popupSmall) {
-      document.getElementById("promoModalSmall").textContent = cfg.popupSmall;
-    }
     if (cfg.popupTitle) {
       document.getElementById("promoModalTitle").textContent = cfg.popupTitle;
     }
@@ -112,7 +109,7 @@
     introTimerB = setTimeout(() => {
       state.challengeOpened = true;
       rcAnchorBox.classList.add("is-compact");
-      rcAnchorLabel.textContent = "Step 1 of 2: Verify photo";
+      rcAnchorLabel.textContent = "I'm not a robot";
       rcChallengeCard.hidden = false;
       document.getElementById("rcMicroHint").hidden = false;
       renderMemeCanvas();
@@ -524,9 +521,12 @@
   const promoModalDesc = document.getElementById("promoModalDesc");
 
   function openPromoPopup(wasDownloaded) {
-    promoModalDesc.textContent = wasDownloaded
-      ? cfg.popupDescription || "Foto berhasil didownload. Lanjut dengerin VERIF 2 LANGKAH:"
-      : "VERIF 2 LANGKAH — exceltrider, aureliibluee, Billy W";
+    const statusBox = document.getElementById("modalDownloadStatus");
+    if (statusBox) {
+      statusBox.hidden = !wasDownloaded;
+    }
+    promoModalDesc.textContent =
+      cfg.popupDescription || "Foto berhasil didownload.";
     promoModalBackdrop.hidden = false;
   }
 
