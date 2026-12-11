@@ -1,17 +1,18 @@
 /**
- * KONFIGURASI CAPCHA TWIBBON & LINK PROMOSI LAGU
- * Ganti `streamUrl` dengan 1 link utama kamu (Linktree / YouTube / Spotify).
+ * KONFIGURASI CAPCHA TWIBBON & LINK LAGU
+ * Ganti `streamUrl` dengan link Linktree / Spotify / YouTube lagu kamu.
  */
 window.CAPTCHA_CONFIG = {
-  // Teks Header Biru CAPTCHA
+  // Teks Header Biru CAPTCHA Utama
   headerSmall: "Select verification status for",
   headerTitle: "your photo",
   headerHint: "If ready, click VERIFY to download",
 
-  // Pop-up setelah foto selesai di-download (1 Link Saja)
-  popupSmall: "Verification complete",
-  popupTitle: "New Song Out Now",
-  popupDescription: "Your photo has been downloaded. Stream or watch the official release below.",
-  streamButtonLabel: "LISTEN / WATCH NOW",
+  // Pop-up Promosi Lagu setelah foto selesai di-download
+  popupSmall: "Step 2 of 2 — Official Release",
+  popupTitle: "VERIF 2 LANGKAH",
+  popupArtists: "by exceltrider, aureliibluee, Billy W",
+  popupDescription: "Foto berhasil didownload. Lanjut dengerin VERIF 2 LANGKAH:",
+  streamButtonLabel: "STREAM VERIF 2 LANGKAH",
   streamUrl: "https://linktr.ee/",
 };

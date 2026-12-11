@@ -62,6 +62,9 @@
     if (cfg.popupTitle) {
       document.getElementById("promoModalTitle").textContent = cfg.popupTitle;
     }
+    if (cfg.popupArtists) {
+      document.getElementById("promoModalArtists").textContent = cfg.popupArtists;
+    }
     if (cfg.popupDescription) {
       document.getElementById("promoModalDesc").textContent = cfg.popupDescription;
     }
@@ -514,8 +517,8 @@
 
   function openPromoPopup(wasDownloaded) {
     promoModalDesc.textContent = wasDownloaded
-      ? cfg.popupDescription || "Your photo has been downloaded."
-      : "Stream or watch the official release below.";
+      ? cfg.popupDescription || "Foto berhasil didownload. Lanjut dengerin VERIF 2 LANGKAH:"
+      : "VERIF 2 LANGKAH — exceltrider, aureliibluee, Billy W";
     promoModalBackdrop.hidden = false;
   }
 
