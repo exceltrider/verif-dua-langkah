@@ -75,8 +75,9 @@
     if (cfg.streamButtonLabel) {
       document.getElementById("streamBtnLabel").textContent = cfg.streamButtonLabel;
     }
-    const streamLink = document.getElementById("btnSingleStreamLink");
-    streamLink.href = cfg.streamUrl || "https://linktr.ee/";
+    if (cfg.releaseSoonText) {
+      document.getElementById("releaseSoonText").textContent = cfg.releaseSoonText;
+    }
   }
 
   // ==========================================================================
@@ -525,10 +526,26 @@
     if (statusBox) {
       statusBox.hidden = !wasDownloaded;
     }
+    const releaseSoonNotice = document.getElementById("releaseSoonNotice");
+    if (releaseSoonNotice) {
+      releaseSoonNotice.hidden = true;
+    }
     promoModalDesc.textContent =
       cfg.popupDescription || "Foto berhasil didownload.";
     promoModalBackdrop.hidden = false;
   }
+
+  document.getElementById("btnSingleStreamLink").addEventListener("click", () => {
+    const targetUrl = (cfg.streamUrl || "").trim();
+    if (targetUrl) {
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+    const releaseSoonNotice = document.getElementById("releaseSoonNotice");
+    if (releaseSoonNotice) {
+      releaseSoonNotice.hidden = false;
+    }
+  });
 
   function closePromoPopup() {
     promoModalBackdrop.hidden = true;

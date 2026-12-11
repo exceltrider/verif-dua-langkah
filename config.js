@@ -1,6 +1,7 @@
 /**
- * KONFIGURASI CAPCHA TWIBBON & LINK LAGU
- * Ganti `streamUrl` dengan link Linktree / Spotify / YouTube lagu kamu.
+ * KONFIGURASI CAPCHA TWIBBON & INFO RILIS LAGU
+ * Jika `streamUrl` dikosongkan (""), tombol akan menampilkan pesan `releaseSoonText`.
+ * Nanti saat lagu sudah rilis, cukup isi `streamUrl` dengan link lagu kamu.
  */
 window.CAPTCHA_CONFIG = {
   // Hint halus di atas & bawah kartu CAPTCHA
@@ -16,6 +17,7 @@ window.CAPTCHA_CONFIG = {
   popupTitle: "VERIF 2 LANGKAH",
   popupArtists: "exceltrider, aureliibluee, Billy W",
   popupDescription: "Foto berhasil didownload.",
-  streamButtonLabel: "STREAM VERIF 2 LANGKAH",
-  streamUrl: "https://linktr.ee/",
+  streamButtonLabel: "VERIF 2 LANGKAH",
+  releaseSoonText: "VERIF 2 LANGKAH release soon.",
+  streamUrl: "",
 };

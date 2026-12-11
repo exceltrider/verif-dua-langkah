@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <main class="page-wrap">
@@ -171,13 +171,17 @@
           <span id="promoModalDesc">Foto berhasil didownload.</span>
         </div>
 
-        <a href="https://linktr.ee/" target="_blank" rel="noopener noreferrer" class="rc-stream-single-btn" id="btnSingleStreamLink">
-          <span id="streamBtnLabel">STREAM VERIF 2 LANGKAH</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17L17 7"/>
-            <path d="M7 7h10v10"/>
+        <button type="button" class="rc-stream-single-btn" id="btnSingleStreamLink">
+          <span id="streamBtnLabel">VERIF 2 LANGKAH</span>
+        </button>
+
+        <div class="rc-release-soon-box" id="releaseSoonNotice" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <polyline points="12 7.5 12 12 15 14"/>
           </svg>
-        </a>
+          <span id="releaseSoonText">VERIF 2 LANGKAH release soon.</span>
+        </div>
 
         <button type="button" class="rc-modal-close-btn" id="btnCloseModal">
           Tutup
@@ -186,8 +190,8 @@
     </div>
   </div>
 
-  <script src="./assets/monkey-data.js?v=5"></script>
-  <script src="./config.js?v=5"></script>
-  <script src="./app.js?v=5"></script>
+  <script src="./assets/monkey-data.js?v=6"></script>
+  <script src="./config.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>
