@@ -4,49 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>VERIF 2 LANGKAH — reCAPTCHA Verification</title>
-  <meta name="description" content="Verify your photo status and download your verification image." />
+  <meta name="description" content="VERIF 2 LANGKAH by exceltrider, aureliibluee, Billy W — Verify your photo status." />
 
   <!-- Roboto (authentic Google reCAPTCHA UI font) + Anton (Impact fallback on mobile devices) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <main class="page-wrap">
+    <!-- Subtle Google 2-Step Verification Session Hint -->
+    <div class="rc-auth-context" id="rcAuthTopHint">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      <span id="rcAuthTopText">2-Step Security • exceltrider, aureliibluee, Billy W</span>
+    </div>
+
     <!-- ===================================================================
          STAGE 1: AUTHENTIC GOOGLE reCAPTCHA "I'm not a robot" ANCHOR BOX
-         Starts with animated spinning verification loader before opening card
          =================================================================== -->
     <div class="rc-anchor" id="rcAnchorBox" role="button" tabindex="0" aria-label="I'm not a robot verification">
       <div class="rc-anchor-left">
         <div class="rc-checkbox-wrap" id="rcCheckboxWrap">
-          <!-- Idle square box -->
           <span class="rc-checkbox-border" id="rcCheckboxBorder"></span>
 
-          <!-- Authentic Google Material Blue Circular Spinner -->
           <svg class="rc-spinner" id="rcAnchorSpinner" viewBox="0 0 40 40" aria-hidden="true">
             <circle class="rc-spinner-path" cx="20" cy="20" r="15" fill="none" stroke-width="3.6"></circle>
           </svg>
 
-          <!-- Animated Green Verified Checkmark -->
           <svg class="rc-checkmark" id="rcAnchorCheck" viewBox="0 0 28 28" aria-hidden="true">
             <path d="M4 14.5 L10.8 21.2 L24 7.5" fill="none" stroke="#009e55" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
-        <span class="rc-anchor-label" id="rcAnchorLabel">Verifying...</span>
+        <span class="rc-anchor-label" id="rcAnchorLabel">I'm not a robot</span>
       </div>
 
       <div class="rc-anchor-logo">
-        <!-- Classic reCAPTCHA dual-arrow emblem SVG -->
         <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
           <path d="M32 10c10.4 0 19.1 7.2 21.4 16.9l5.6-3.2v15.8H43.2l5.3-3.1C46.7 29.2 40 23.8 32 23.8c-6.1 0-11.5 3.2-14.5 8l-9.8-5.7C12.5 16.5 21.6 10 32 10z" fill="#1c3aa9"/>
           <path d="M10.6 37.1L5 40.3V24.5h15.8l-5.3 3.1c1.8 7.2 8.5 12.6 16.5 12.6 6.1 0 11.5-3.2 14.5-8l9.8 5.7C51.5 47.5 42.4 54 32 54c-10.4 0-19.1-7.2-21.4-16.9z" fill="#4285f4"/>
           <circle cx="32" cy="32" r="5" fill="#ababab"/>
         </svg>
         <div class="rc-logo-text">reCAPTCHA</div>
-        <div class="rc-logo-terms">Privacy - Terms</div>
+        <div class="rc-logo-terms">Verif 2 Langkah</div>
       </div>
     </div>
 
@@ -54,18 +58,17 @@
          STAGE 2: AUTHENTIC GOOGLE reCAPTCHA v2 IMAGE CHALLENGE POPUP CARD
          =================================================================== -->
     <section class="rc-challenge-card" id="rcChallengeCard" aria-label="Photo verification challenge" hidden>
-      <!-- Top Blue Header (Exact Google reCAPTCHA v2 layout) -->
+      <!-- Top Blue Header (Subtle Song Title Hint as the Verification Challenge Target!) -->
       <header class="rc-header">
-        <div class="rc-header-small" id="rcHeaderSmall">Select verification status for</div>
-        <h1 class="rc-header-title" id="rcHeaderTitle">your photo</h1>
-        <div class="rc-header-hint" id="rcHeaderHint">If ready, click VERIFY to download</div>
+        <div class="rc-header-small" id="rcHeaderSmall">Complete photo check for</div>
+        <h1 class="rc-header-title" id="rcHeaderTitle">VERIF 2 LANGKAH</h1>
+        <div class="rc-header-hint" id="rcHeaderHint">Step 1 of 2 — Upload photo, then click VERIFY</div>
       </header>
 
       <!-- Square Meme Twibbon Canvas Area -->
       <div class="rc-image-frame" id="canvasViewport">
         <canvas id="memeCanvas" width="1080" height="1080"></canvas>
 
-        <!-- Loading Shimmer / Spinner Overlay when uploading or verifying -->
         <div class="rc-canvas-loading" id="rcCanvasLoading" hidden>
           <svg class="rc-spinner is-spinning" viewBox="0 0 40 40" width="38" height="38">
             <circle class="rc-spinner-path" cx="20" cy="20" r="15" fill="none" stroke-width="3.6"></circle>
@@ -75,7 +78,6 @@
 
       <!-- Minimal CAPTCHA-Styled Settings Panel -->
       <div class="rc-controls">
-        <!-- Upload Photo Button -->
         <label for="photoUploadInput" class="rc-upload-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -117,10 +119,9 @@
         </div>
       </div>
 
-      <!-- Classic Google reCAPTCHA Footer Toolbar (SVG Icons + Sharp Blue VERIFY Button) -->
+      <!-- Classic Google reCAPTCHA Footer Toolbar -->
       <footer class="rc-footer">
         <div class="rc-footer-icons">
-          <!-- Reload / Reset Icon (Exact reCAPTCHA circular arrow) -->
           <button type="button" class="rc-icon-btn" id="btnReset" title="Reset position / sample photo" aria-label="Reset">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
@@ -128,7 +129,6 @@
             </svg>
           </button>
 
-          <!-- Photo Upload Shortcut Icon -->
           <button type="button" class="rc-icon-btn" id="btnUploadIcon" title="Upload your photo" aria-label="Upload photo">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="16" rx="2"/>
@@ -137,8 +137,7 @@
             </svg>
           </button>
 
-          <!-- Info (i) Circle Icon (Exact reCAPTCHA info icon -> opens Stream link modal) -->
-          <button type="button" class="rc-icon-btn" id="btnInfoPopup" title="Song / Stream info" aria-label="Stream link">
+          <button type="button" class="rc-icon-btn" id="btnInfoPopup" title="VERIF 2 LANGKAH — Out Now" aria-label="Song info">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9.5"/>
               <line x1="12" y1="11" x2="12" y2="16.5"/>
@@ -153,29 +152,34 @@
         </button>
       </footer>
     </section>
+
+    <!-- Subtle "Protected by VERIF 2 LANGKAH" CAPTCHA Micro-Footer Hint -->
+    <div class="rc-micro-hint" id="rcMicroHint" hidden>
+      <span id="rcFooterProtectedText">Protected by VERIF 2 LANGKAH</span>
+      <span class="rc-dot">•</span>
+      <button type="button" class="rc-micro-link" id="btnFooterHintOpen">Out Now</button>
+    </div>
   </main>
 
   <!-- =====================================================================
-       POST-DOWNLOAD SINGLE-LINK CAPTCHA POPUP MODAL (1 LINK ONLY)
+       POST-DOWNLOAD SINGLE-LINK CAPTCHA POPUP MODAL (STEP 2 OF 2)
        ===================================================================== -->
   <div class="rc-modal-backdrop" id="promoModalBackdrop" hidden>
     <div class="rc-modal-card" role="dialog" aria-modal="true" aria-labelledby="promoModalTitle">
       <div class="rc-header rc-modal-header">
-        <div class="rc-header-small" id="promoModalSmall">Step 2 of 2 — Official Release</div>
-        <h2 class="rc-header-title" id="promoModalTitle">VERIF 2 LANGKAH</h2>
+        <div class="rc-header-small" id="promoModalSmall">Step 2 of 2 — Verification Complete</div>
+        <h2 class="rc-header-title" id="promoModalTitle">VERIF 2 LANGKAH Out Now</h2>
         <div class="rc-header-hint rc-modal-artists" id="promoModalArtists">by exceltrider, aureliibluee, Billy W</div>
       </div>
 
       <div class="rc-modal-body">
-        <!-- Authentic reCAPTCHA Verified Strip inside Popup -->
         <div class="rc-verified-strip" id="modalDownloadStatus">
           <svg width="22" height="22" viewBox="0 0 28 28" aria-hidden="true">
             <path class="rc-modal-check-path" d="M4 14.5 L10.8 21.2 L24 7.5" fill="none" stroke="#009e55" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <span id="promoModalDesc">Foto berhasil didownload. Lanjut dengerin VERIF 2 LANGKAH:</span>
+          <span id="promoModalDesc">Step 1 selesai (foto tersimpan). Selesaikan Step 2:</span>
         </div>
 
-        <!-- Single Main Link Button -->
         <a href="https://linktr.ee/" target="_blank" rel="noopener noreferrer" class="rc-stream-single-btn" id="btnSingleStreamLink">
           <span id="streamBtnLabel">STREAM VERIF 2 LANGKAH</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -191,8 +195,8 @@
     </div>
   </div>
 
-  <script src="./assets/monkey-data.js"></script>
-  <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <script src="./assets/monkey-data.js?v=4"></script>
+  <script src="./config.js?v=4"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

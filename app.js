@@ -47,6 +47,13 @@
   // 1. APPLY CONFIG TEXTS & SINGLE STREAM LINK
   // ==========================================================================
   function initConfigUI() {
+    if (cfg.authTopHint) {
+      document.getElementById("rcAuthTopText").textContent = cfg.authTopHint;
+    }
+    if (cfg.footerProtectedHint) {
+      document.getElementById("rcFooterProtectedText").textContent =
+        cfg.footerProtectedHint;
+    }
     if (cfg.headerSmall) {
       document.getElementById("rcHeaderSmall").textContent = cfg.headerSmall;
     }
@@ -105,8 +112,9 @@
     introTimerB = setTimeout(() => {
       state.challengeOpened = true;
       rcAnchorBox.classList.add("is-compact");
-      rcAnchorLabel.textContent = "Complete verification below";
+      rcAnchorLabel.textContent = "Step 1 of 2: Verify photo";
       rcChallengeCard.hidden = false;
+      document.getElementById("rcMicroHint").hidden = false;
       renderMemeCanvas();
     }, 950);
   }
@@ -566,6 +574,9 @@
   });
 
   document.getElementById("btnInfoPopup").addEventListener("click", () => {
+    openPromoPopup(false);
+  });
+  document.getElementById("btnFooterHintOpen").addEventListener("click", () => {
     openPromoPopup(false);
   });
 
