@@ -1,0 +1,676 @@
+/* ==========================================================================
+   PURE AUTHENTIC GOOGLE reCAPTCHA v2 DESIGN — MOBILE & PC RESPONSIVE
+   ========================================================================== */
+
+:root {
+  --rc-blue: #4a90e2;
+  --rc-blue-hover: #357abd;
+  --rc-bg: #f2f4f7;
+  --rc-anchor-bg: #f9f9f9;
+  --rc-border: #d3d3d3;
+  --rc-divider: #dfdfdf;
+  --rc-text: #222222;
+  --rc-muted: #737373;
+  --rc-green: #009e55;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: 'Roboto', Arial, Helvetica, sans-serif;
+  background-color: var(--rc-bg);
+  color: var(--rc-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.page-wrap {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px 12px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   STAGE 1: AUTHENTIC "I'm not a robot" ANCHOR WIDGET
+   ========================================================================== */
+.rc-anchor {
+  width: 304px;
+  max-width: 100%;
+  height: 74px;
+  padding: 0 12px 0 14px;
+  background: var(--rc-anchor-bg);
+  border: 1px solid var(--rc-border);
+  border-radius: 3px;
+  box-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.25s ease;
+}
+
+.rc-anchor.is-compact {
+  width: 100%;
+  max-width: 400px;
+  height: 58px;
+  cursor: default;
+}
+
+.rc-anchor-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rc-checkbox-wrap {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.rc-checkbox-border {
+  width: 24px;
+  height: 24px;
+  background: #ffffff;
+  border: 2px solid #c1c1c1;
+  border-radius: 2px;
+  transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.15s ease;
+}
+
+.rc-anchor:hover .rc-checkbox-border {
+  border-color: #999999;
+}
+
+.rc-checkbox-wrap.is-loading .rc-checkbox-border,
+.rc-checkbox-wrap.is-verified .rc-checkbox-border {
+  transform: scale(0.2);
+  opacity: 0;
+}
+
+/* Authentic Google Material Blue Circular Spinner */
+.rc-spinner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.rc-checkbox-wrap.is-loading .rc-spinner,
+.rc-spinner.is-spinning {
+  opacity: 1;
+  animation: rcRotator 1.35s linear infinite;
+}
+
+.rc-spinner-path {
+  stroke: var(--rc-blue);
+  stroke-linecap: round;
+  stroke-dasharray: 90, 150;
+  stroke-dashoffset: 0;
+  animation: rcDash 1.35s ease-in-out infinite;
+}
+
+@keyframes rcRotator {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rcDash {
+  0% {
+    stroke-dasharray: 1, 150;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 70, 150;
+    stroke-dashoffset: -25;
+  }
+  100% {
+    stroke-dasharray: 70, 150;
+    stroke-dashoffset: -94;
+  }
+}
+
+/* Animated Green Checkmark */
+.rc-checkmark {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rc-checkbox-wrap.is-verified .rc-checkmark {
+  opacity: 1;
+}
+
+.rc-checkbox-wrap.is-verified .rc-checkmark path {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: rcCheckDraw 0.32s ease-out forwards;
+}
+
+@keyframes rcCheckDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.rc-anchor-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #000000;
+}
+
+.rc-anchor-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.rc-logo-text {
+  font-size: 10px;
+  color: #555555;
+  margin-top: 2px;
+}
+
+.rc-logo-terms {
+  font-size: 8px;
+  color: #777777;
+}
+
+/* ==========================================================================
+   STAGE 2: GOOGLE reCAPTCHA v2 IMAGE CHALLENGE CARD (Exact Image 3 Match)
+   ========================================================================== */
+.rc-challenge-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  border: 1px solid var(--rc-border);
+  border-radius: 2px;
+  padding: 7px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  animation: rcPopupOpen 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rc-challenge-card[hidden] {
+  display: none !important;
+}
+
+/* Subtle upward CAPTCHA pointer triangle linking popup to checkbox */
+.rc-challenge-card::before,
+.rc-challenge-card::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.rc-challenge-card::before {
+  top: -10px;
+  border-width: 0 9px 10px 9px;
+  border-color: transparent transparent var(--rc-border) transparent;
+}
+
+.rc-challenge-card::after {
+  top: -8.5px;
+  left: 23px;
+  border-width: 0 8px 9px 8px;
+  border-color: transparent transparent #ffffff transparent;
+}
+
+@keyframes rcPopupOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Blue reCAPTCHA Header */
+.rc-header {
+  background: var(--rc-blue);
+  color: #ffffff;
+  padding: 18px 20px 16px;
+}
+
+.rc-header-small {
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.rc-header-title {
+  margin: 2px 0 4px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.rc-header-hint {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.96;
+}
+
+/* Square Canvas Viewport */
+.rc-image-frame {
+  position: relative;
+  margin-top: 7px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.rc-image-frame:active {
+  cursor: grabbing;
+}
+
+#memeCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: opacity 0.16s ease;
+}
+
+#memeCanvas.is-fading {
+  opacity: 0.55;
+}
+
+.rc-canvas-loading {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.72);
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+
+.rc-canvas-loading[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   MINIMAL CAPTCHA SETTINGS PANEL (3 Status, 2 Quality, Zoom, Upload)
+   ========================================================================== */
+.rc-controls {
+  margin-top: 7px;
+  padding: 10px 10px 8px;
+  background: #f9f9f9;
+  border: 1px solid #e4e4e4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rc-upload-btn {
+  width: 100%;
+  height: 36px;
+  border: 1px solid #c8c8c8;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #333333;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+
+.rc-upload-btn:hover {
+  border-color: var(--rc-blue);
+  color: var(--rc-blue);
+  background: #f5f9ff;
+}
+
+.rc-setting-row {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.rc-setting-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #555555;
+}
+
+.rc-seg-group {
+  display: grid;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.rc-seg-group.seg-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.rc-seg-group.seg-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.rc-seg-btn {
+  border: none;
+  border-right: 1px solid #dcdcdc;
+  background: #ffffff;
+  color: #444444;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 4px;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+  white-space: nowrap;
+}
+
+.rc-seg-btn:last-child {
+  border-right: none;
+}
+
+.rc-seg-btn:hover {
+  background: #f2f6fc;
+}
+
+.rc-seg-btn.active {
+  background: var(--rc-blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Zoom Controls */
+.rc-zoom-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rc-zoom-step {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #444444;
+  font-size: 15px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rc-zoom-step:hover {
+  border-color: var(--rc-blue);
+  color: var(--rc-blue);
+}
+
+#zoomSlider {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--rc-blue);
+  cursor: pointer;
+  height: 4px;
+}
+
+.rc-zoom-val {
+  width: 38px;
+  text-align: right;
+  font-size: 11.5px;
+  color: #555555;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   CLASSIC GOOGLE reCAPTCHA FOOTER BAR
+   ========================================================================== */
+.rc-footer {
+  margin-top: 7px;
+  padding: 8px 4px 2px;
+  border-top: 1px solid var(--rc-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rc-footer-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rc-icon-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--rc-muted);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.rc-icon-btn:hover {
+  color: #222222;
+  background: #f1f1f1;
+}
+
+.rc-verify-btn {
+  min-width: 108px;
+  height: 40px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 2px;
+  background: var(--rc-blue);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s;
+}
+
+.rc-verify-btn:hover {
+  background: var(--rc-blue-hover);
+}
+
+.rc-verify-btn:disabled {
+  opacity: 0.85;
+  cursor: wait;
+}
+
+.rc-btn-loader {
+  width: 16px;
+  height: 16px;
+  border: 2.3px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: rcRotator 0.75s linear infinite;
+}
+
+.rc-btn-loader[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   POST-DOWNLOAD SINGLE-LINK CAPTCHA POPUP MODAL
+   ========================================================================== */
+.rc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  animation: rcFadeIn 0.18s ease-out;
+}
+
+.rc-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+@keyframes rcFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rc-modal-card {
+  width: 100%;
+  max-width: 368px;
+  background: #ffffff;
+  border: 1px solid var(--rc-border);
+  border-radius: 2px;
+  padding: 7px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.26);
+  animation: rcPopupOpen 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rc-modal-header {
+  padding: 16px 18px;
+}
+
+.rc-modal-header .rc-header-title {
+  font-size: 22px;
+  margin-bottom: 0;
+}
+
+.rc-modal-body {
+  padding: 14px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rc-verified-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  background: var(--rc-anchor-bg);
+  border: 1px solid var(--rc-border);
+  border-radius: 2px;
+  font-size: 13px;
+  color: #333333;
+  line-height: 1.35;
+}
+
+.rc-verified-strip svg {
+  flex-shrink: 0;
+}
+
+.rc-modal-check-path {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: rcCheckDraw 0.35s 0.08s ease-out forwards;
+}
+
+.rc-stream-single-btn {
+  width: 100%;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 2px;
+  background: var(--rc-blue);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s;
+}
+
+.rc-stream-single-btn:hover {
+  background: var(--rc-blue-hover);
+}
+
+.rc-modal-close-btn {
+  border: none;
+  background: transparent;
+  color: var(--rc-muted);
+  font-size: 12.5px;
+  padding: 4px;
+  cursor: pointer;
+  align-self: center;
+}
+
+.rc-modal-close-btn:hover {
+  color: #222222;
+  text-decoration: underline;
+}
+
+/* Mobile compact adjustments */
+@media (max-width: 420px) {
+  .page-wrap {
+    padding: 12px 10px 20px;
+  }
+
+  .rc-header {
+    padding: 14px 16px;
+  }
+
+  .rc-header-title {
+    font-size: 23px;
+  }
+
+  .rc-setting-row {
+    grid-template-columns: 48px 1fr;
+  }
+}
